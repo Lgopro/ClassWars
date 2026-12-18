@@ -1,0 +1,44 @@
+{
+  "archer": {
+    "name": "Archer", "color": "#4f9d4a", "accent": "#c8e68a", "icon": "class_archer",
+    "tagline": "Strike from afar. Never miss.",
+    "playstyle": "Direct damage, precise strikes and fast, fragile creatures that keep relentless pressure on the enemy bearer.",
+    "ability": {"id": "precision_shot", "name": "Precision Shot", "mana_cost": 2, "hp_cost": 0, "target": "", "uses_per_turn": 1,
+      "description": "Deal exactly 2 damage to the enemy bearer. Ignores creatures and shields; cannot be blocked."}
+  },
+  "mage": {
+    "name": "Mage", "color": "#4a6fd1", "accent": "#a9c4ff", "icon": "class_mage",
+    "tagline": "Burn the whole board.",
+    "playstyle": "Area damage, spell combinations and powerful but fragile creatures that control the battlefield.",
+    "ability": {"id": "arcane_spark", "name": "Arcane Spark", "mana_cost": 2, "hp_cost": 0, "target": "any", "uses_per_turn": 1,
+      "description": "Deal 1 damage to an enemy creature or the enemy bearer (ignores Guard), or give a friendly creature or your bearer 1 shield."}
+  },
+  "warrior": {
+    "name": "Warrior", "color": "#b5452f", "accent": "#f0b27a", "icon": "class_warrior",
+    "tagline": "Unbreakable. Unstoppable.",
+    "playstyle": "Defense, high-HP creatures, stacking shields and a dominating late game.",
+    "ability": {"id": "iron_defense", "name": "Iron Defense", "mana_cost": 2, "hp_cost": 0, "target": "", "uses_per_turn": 1,
+      "description": "Give your bearer 1 shield. Shields stack and absorb damage before HP."}
+  },
+  "cleric": {
+    "name": "Cleric", "color": "#d4a72c", "accent": "#fff1b8", "icon": "class_cleric",
+    "tagline": "Outlast everything.",
+    "playstyle": "Healing, creature protection, sustain and defensive combinations.",
+    "ability": {"id": "divine_healing", "name": "Divine Healing", "mana_cost": 2, "hp_cost": 0, "target": "friendly_any", "uses_per_turn": 1,
+      "description": "Restore 2 HP to a damaged friendly character (creature or your bearer). Cannot exceed max HP."}
+  },
+  "warlock": {
+    "name": "Warlock", "color": "#7b3fa0", "accent": "#d7a6f5", "icon": "class_warlock",
+    "tagline": "Power has a price. Pay it.",
+    "playstyle": "Sacrifice, card advantage and powerful effects paid for with your own health. Risk versus reward.",
+    "ability": {"id": "dark_knowledge", "name": "Dark Knowledge", "mana_cost": 2, "hp_cost": 2, "target": "", "uses_per_turn": 0,
+      "description": "Lose 2 HP and draw a card. Can be used multiple times per turn. Unavailable at 2 HP or less."}
+  },
+  "alchemist": {
+    "name": "Alchemist", "color": "#2f9e93", "accent": "#9ff0dc", "icon": "class_alchemist",
+    "tagline": "Everything can become something greater.",
+    "playstyle": "Transformation, randomness, creature upgrades and adaptability.",
+    "ability": {"id": "transmutation", "name": "Transmutation", "mana_cost": 1, "hp_cost": 0, "target": "friendly_creature", "uses_per_turn": 1,
+      "description": "Transform a friendly creature into a random creature costing exactly 1 more. Cannot target 10-cost creatures."}
+  }
+}

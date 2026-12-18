@@ -1,0 +1,4 @@
+{
+ "server": "ws://localhost:8080",
+ "note": "After deploying the server, put its address here (e.g. wss://classwars.onrender.com) and re-export the game."
+}

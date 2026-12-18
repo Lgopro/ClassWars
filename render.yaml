@@ -1,0 +1,15 @@
+# Render Blueprint: one free WebSocket game server + one free static site for the web version.
+# Render dashboard -> New -> Blueprint -> pick this repository.
+services:
+  - type: web
+    name: classwars-server
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeploy: true
+  - type: web
+    name: classwars-web
+    runtime: static
+    staticPublishPath: ./build/web
+    buildCommand: echo "Using the exported web build in build/web"
