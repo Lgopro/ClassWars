@@ -32,6 +32,10 @@ In the game use the server address `ws://localhost:8080` (same PC) or `ws://<you
 
 ### Cloud hosting on Railway (recommended)
 
+**Live server:** `wss://classwars-server-production.up.railway.app` (Railway project *ClassWars*, service
+*classwars-server*, deployed from GitHub `Lgopro/ClassWars`, branch `main`; every push redeploys it).
+The game's default address in `data/online.json` points there.
+
 Railway (https://railway.com) runs the server from the `Dockerfile` in the project's main folder; no extra
 configuration file is needed. The Hobby plan (about $5/month, includes $5 of usage) keeps the server always
 on; the Free plan works too, but the server sleeps when idle and wakes on the next connection.
