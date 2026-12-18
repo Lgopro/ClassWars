@@ -153,9 +153,20 @@ func run() -> void:
 	await _frames(10)
 	var lob = current_scene
 	_check(lob.name == "OnlineLobby", "Play Online opens the online tab")
-	lob.name_edit.text = "Tester"
+	_check(lob.find_child("*", true, false) != null and not ("Server address" in _all_text(lob)), "no server address field")
+	# A nickname already online (the bot "UIBot", here typed as "uibot") is refused: we stay out of the lobby.
+	lob.name_edit.text = "uibot"
 	await _click(_center(lob.connect_btn))
 	var g := 0
+	while not ("already used" in lob.status_label.text) and g < 600:
+		await process_frame
+		g += 1
+	_check("already used" in lob.status_label.text, "a nickname already online is refused with a message")
+	_check(lob.mode == "connect", "and the player stays on the nickname screen")
+	lob.name_edit.text = "Tester"
+	await _frames(30)
+	await _click(_center(lob.connect_btn))
+	g = 0
 	while lob.mode != "lobby" and g < 600:
 		await process_frame
 		g += 1
@@ -242,3 +253,11 @@ func run() -> void:
 func _end() -> void:
 	print("ui_online: %d failure(s), UI actions ok=%d failed=%d" % [fails, ui_ok, ui_fail])
 	quit(0 if fails == 0 and ui_fail == 0 else 1)
+
+
+func _all_text(n: Node) -> String:
+	var t := ""
+	for l in n.find_children("*", "Label", true, false):
+		if l.is_visible_in_tree():
+			t += l.text + "\n"
+	return t

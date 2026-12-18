@@ -165,8 +165,24 @@ static func clean_name(raw: String) -> String:
 		var invisible := (c >= 0x80 and c <= 0xA0) or (c >= 0x200B and c <= 0x200F) or (c >= 0x2028 and c <= 0x202F) \
 			or (c >= 0x2060 and c <= 0x206F) or c == 0xFEFF or c == 0xAD or (c >= 0xFFF0)
 		if (c >= 48 and c <= 57) or (c >= 65 and c <= 90) or (c >= 97 and c <= 122) or ch in [" ", "_", "-"] or (c > 127 and not invisible):
+			if ch == " " and out.ends_with(" "):
+				continue  # "Ann  Lee" -> "Ann Lee"
 			out += ch
 	return out.strip_edges().substr(0, MAX_NAME)
+
+
+## Nicknames are unique ignoring upper/lower case: "Ann", "ann" and "ANN" are the same name.
+static func name_key(name: String) -> String:
+	return name.to_lower()
+
+
+## The session that already uses this nickname (in any letter case), or "" if it's free.
+func _session_with_name(name: String) -> String:
+	var k := name_key(name)
+	for n in sessions:
+		if name_key(n) == k:
+			return n
+	return ""
 
 
 func _hello(peer_id: int, msg: Dictionary) -> void:
@@ -182,7 +198,9 @@ func _hello(peer_id: int, msg: Dictionary) -> void:
 		_send(peer_id, {"type": "error", "code": "name", "message": "Choose a nickname of 2–16 letters or digits."})
 		return
 	var token := str(msg.get("token", ""))
-	if sessions.has(name):
+	var existing := _session_with_name(name)
+	if existing != "":
+		name = existing
 		var s: Dictionary = sessions[name]
 		if s.peer < 0 and token != "" and token == s.token:
 			# Reconnect within the grace period.
@@ -199,7 +217,8 @@ func _hello(peer_id: int, msg: Dictionary) -> void:
 					_send_match_view(m, name, "match_start", [])
 			_broadcast_lobby()
 			return
-		_send(peer_id, {"type": "error", "code": "name_taken", "message": "The name \"%s\" is already in use." % name})
+		_send(peer_id, {"type": "error", "code": "name_taken",
+			"message": "The nickname \"%s\" is already used by a player who is online. Please choose another nickname." % name})
 		return
 	var tok := "%d-%d" % [randi(), Time.get_ticks_usec()]
 	sessions[name] = {"name": name, "token": tok, "peer": peer_id, "status": "lobby", "match": -1, "challenge": -1, "gone_at": 0.0}

@@ -432,6 +432,10 @@ func _on_msg(m: Dictionary) -> void:
 			if mode == "connect" or m.get("code", "") in ["version", "name", "name_taken"]:
 				_set_mode("connect")
 				status_label.text = m.message
+				if m.get("code", "") in ["name", "name_taken"]:
+					# Stay out of the lobby; let the player type another nickname straight away.
+					name_edit.grab_focus()
+					name_edit.select_all()
 			else:
 				_show_toast(m.message, Color("#ffb0a0"))
 		"connection_lost":

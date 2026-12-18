@@ -4,6 +4,14 @@
 
 ## Changelog
 
+* **v2.7.4 — Unique nicknames.** Before entering the online lobby the server checks that nobody online uses
+  the same nickname, ignoring upper/lower case and extra spaces ("Ann", "ann", " ANN " are the same name;
+  double spaces inside a name are collapsed). If it's taken, the player stays on the nickname screen with
+  "The nickname "…" is already used by a player who is online. Please choose another nickname.", and the
+  nickname box is selected for a new one. A name is free again once its player leaves (a player who drops
+  out mid-match keeps it for the reconnect window). Tests: 5 new online rule checks (33 total) and a
+  nickname-taken check in the online screen test (desktop + touch).
+
 * **v2.7.3 — Fixed server address.** The game always connects to
   `wss://classwars-server-production.up.railway.app` (from `data/online.json`). The *Server address* field
   was removed from the online screen, and an address saved by an older version is ignored. Connection
