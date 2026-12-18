@@ -32,7 +32,8 @@ func _initialize() -> void:
 func go() -> void:
 	net = root.get_node("Net")
 	net.message.connect(_on_msg)
-	net.connect_to(OS.get_environment("URL") if OS.get_environment("URL") != "" else "ws://127.0.0.1:8090", name)
+	net.url = OS.get_environment("URL") if OS.get_environment("URL") != "" else "ws://127.0.0.1:8090"
+	net.connect_to(name)
 	while played < games and Time.get_ticks_msec() / 1000.0 - t0 < float(OS.get_environment("LIMIT") if OS.get_environment("LIMIT") != "" else "600"):
 		await process_frame
 		if game != null and not waiting and game.state.active == 0 and not game.state.is_over():

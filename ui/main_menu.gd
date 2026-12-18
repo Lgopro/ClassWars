@@ -64,7 +64,7 @@ func _ready() -> void:
 		center.add_child(b)
 
 	var foot := Label.new()
-	foot.text = "v2.7.2  ·  Single-player and online  ·  Made with Godot"
+	foot.text = "v2.7.3  ·  Single-player and online  ·  Made with Godot"
 	foot.add_theme_font_size_override("font_size", 16)
 	foot.add_theme_color_override("font_color", Color(1, 1, 1, 0.45))
 	add_child(foot)

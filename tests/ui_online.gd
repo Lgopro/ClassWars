@@ -1,7 +1,7 @@
 extends SceneTree
 ## End-to-end ONLINE UI test: the real game UI (lobby, challenge, pick, battle) against a network
 ## bot through a real server. Mouse input is simulated; decisions come from an AIPlayer.
-##   (server on :8092 + bot named UIBot) godot --path . -s res://tests/ui_online.gd
+##   (server on :8092 + bot named UIBot) CW_SERVER_URL=ws://127.0.0.1:8092 godot --path . -s res://tests/ui_online.gd
 
 var b
 var ui_ok := 0
@@ -154,7 +154,6 @@ func run() -> void:
 	var lob = current_scene
 	_check(lob.name == "OnlineLobby", "Play Online opens the online tab")
 	lob.name_edit.text = "Tester"
-	lob.url_edit.text = "ws://127.0.0.1:8092"
 	await _click(_center(lob.connect_btn))
 	var g := 0
 	while lob.mode != "lobby" and g < 600:

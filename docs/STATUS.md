@@ -4,6 +4,11 @@
 
 ## Changelog
 
+* **v2.7.3 — Fixed server address.** The game always connects to
+  `wss://classwars-server-production.up.railway.app` (from `data/online.json`). The *Server address* field
+  was removed from the online screen, and an address saved by an older version is ignored. Connection
+  errors no longer show an address. For testing, `CW_SERVER_URL` overrides it.
+
 * **v2.7.2 — Ready for Railway.** The server `Dockerfile` moved from `server/` to the project's main folder,
   where Railway (and Render) find it without extra settings (Railway's `railway.json` config files are
   deprecated). `docs/ONLINE.md` has Railway steps (from GitHub or with the Railway CLI). Checked by building

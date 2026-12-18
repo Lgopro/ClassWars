@@ -42,8 +42,9 @@ deck, then play with a 90-second turn timer. The server runs the rules, so nobod
 
 The game needs a server on the internet. `docs/ONLINE.md` has the step-by-step guide to run one on
 Railway (recommended) or Render (plus the web version, playable in any phone or desktop browser, including iPhone without a Mac).
-For a quick local test: `godot --headless --path . res://server/server_main.tscn`, then connect to
-`ws://localhost:8080`.
+The game connects to `wss://classwars-server-production.up.railway.app` (set in `data/online.json`;
+players can't change it). For a quick local test: `godot --headless --path . res://server/server_main.tscn`,
+then start the game with `CW_SERVER_URL=ws://localhost:8080`.
 
 ## Phones and tablets (Android / iPhone / iPad)
 

@@ -28,15 +28,16 @@ func _ready() -> void:
 		var d = JSON.parse_string(f.get_as_text())
 		if d is Dictionary and d.has("server"):
 			url = str(d.server)
+	# For local testing only (players can't change the address): CW_SERVER_URL=ws://127.0.0.1:8092
+	if OS.get_environment("CW_SERVER_URL") != "":
+		url = OS.get_environment("CW_SERVER_URL")
 	var cfg := ConfigFile.new()
 	if cfg.load(CONFIG) == OK:
-		url = cfg.get_value("online", "url", url)
-		nickname = cfg.get_value("online", "name", "")
+		nickname = cfg.get_value("online", "name", "")  # an address saved by older versions is ignored
 
 
 func save_prefs() -> void:
 	var cfg := ConfigFile.new()
-	cfg.set_value("online", "url", url)
 	cfg.set_value("online", "name", nickname)
 	cfg.save(CONFIG)
 
@@ -47,10 +48,8 @@ func _set_status(s: String) -> void:
 		status_changed.emit(s)
 
 
-func connect_to(server_url: String, name: String) -> void:
-	url = server_url.strip_edges()
-	if not (url.begins_with("ws://") or url.begins_with("wss://")):
-		url = "wss://" + url
+## Connects to the game's server (the fixed address from data/online.json).
+func connect_to(name: String) -> void:
 	nickname = name.strip_edges()
 	token = ""
 	save_prefs()
@@ -65,7 +64,7 @@ func _open() -> void:
 	var err := ws.connect_to_url(url)
 	if err != OK:
 		_set_status("offline")
-		message.emit({"type": "error", "code": "connect", "message": "Could not connect to %s." % url})
+		message.emit({"type": "error", "code": "connect", "message": "Could not reach the server. Check your internet connection and try again."})
 		return
 	_set_status("connecting" if status != "reconnecting" else "reconnecting")
 

@@ -28,7 +28,9 @@ to know: the opponent's hand and both decks are never sent. Illegal moves are re
 ```bash
 godot --headless --path /path/to/classwars res://server/server_main.tscn      # listens on port 8080
 ```
-In the game use the server address `ws://localhost:8080` (same PC) or `ws://<your-PC-LAN-IP>:8080`.
+Players can't change the server address (v2.7.3): the game always connects to the address in
+`data/online.json`. For local testing, start the game with the environment variable
+`CW_SERVER_URL=ws://localhost:8080` (or `ws://<your-PC-LAN-IP>:8080`).
 
 ### Cloud hosting on Railway (recommended)
 
@@ -83,7 +85,6 @@ Notes on the free plan:
   minute while it wakes up; if *Connect* fails, wait a moment and press it again. A paid instance (~$7/month)
   stays awake.
 - All matches run in memory; restarting the server ends ongoing matches.
-- Players can also type a different server address in the *Server address* field.
 
 Players must run the same game version as the server: the server compares a fingerprint of the card data and
 asks outdated games to update.

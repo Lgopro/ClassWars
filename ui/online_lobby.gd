@@ -7,7 +7,6 @@ var root_box: VBoxContainer
 var connect_panel: PanelContainer
 var lobby_panel: PanelContainer
 var pick_panel: PanelContainer
-var url_edit: LineEdit
 var name_edit: LineEdit
 var connect_btn: Button
 var status_label: Label
@@ -121,13 +120,6 @@ func _build_connect() -> void:
 	name_edit.custom_minimum_size = Vector2(0, 52)
 	name_edit.text_submitted.connect(func(_t): _on_connect())
 	v.add_child(name_edit)
-	var l2 := Label.new()
-	l2.text = "Server address"
-	v.add_child(l2)
-	url_edit = LineEdit.new()
-	url_edit.text = Net.url
-	url_edit.custom_minimum_size = Vector2(0, 52)
-	v.add_child(url_edit)
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 12)
 	v.add_child(hb)
@@ -304,7 +296,7 @@ func _set_mode(m: String) -> void:
 func _refresh() -> void:
 	match Net.status:
 		"connecting", "handshake":
-			status_label.text = "Connecting to %s…" % Net.url
+			status_label.text = "Connecting to the server…"
 			connect_btn.disabled = true
 		"reconnecting":
 			status_label.text = "Connection lost — reconnecting…"
@@ -328,7 +320,7 @@ func _on_connect() -> void:
 		status_label.text = "Please enter a nickname (2–16 characters)."
 		return
 	status_label.text = ""
-	Net.connect_to(url_edit.text, name_edit.text)
+	Net.connect_to(name_edit.text)
 	_refresh()
 
 
@@ -445,7 +437,7 @@ func _on_msg(m: Dictionary) -> void:
 		"connection_lost":
 			if not m.get("reconnecting", false):
 				_set_mode("connect")
-				status_label.text = "Disconnected from the server." if m.get("was", "") == "online" else "Could not reach the server at %s." % Net.url
+				status_label.text = "Disconnected from the server." if m.get("was", "") == "online" else "Could not reach the server. Check your internet connection and try again."
 		"lobby":
 			if mode == "lobby":
 				_render_list(m.players)

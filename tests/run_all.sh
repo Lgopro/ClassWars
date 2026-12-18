@@ -37,7 +37,7 @@ for mode in "" 1; do
   sleep 2
   (URL=ws://127.0.0.1:8092 NAME=UIBot GAMES=1 godot --headless --path . -s res://tests/net_bot.gd > $LOG/uibot.log 2>&1 &)
   sleep 2
-  CW_TOUCH=$mode timeout 600 xvfb-run -a -s "-screen 0 ${RES:-1600x900}x24" godot --path . --rendering-driver opengl3 -s tests/ui_online.gd > $LOG/ui_online$mode.log 2>&1
+  CW_SERVER_URL=ws://127.0.0.1:8092 CW_TOUCH=$mode timeout 600 xvfb-run -a -s "-screen 0 ${RES:-1600x900}x24" godot --path . --rendering-driver opengl3 -s tests/ui_online.gd > $LOG/ui_online$mode.log 2>&1
   pkill -f "server_main.tscn"; pkill -f net_bot.gd; sleep 1
   check "ui_online ${mode:+(touch)}" $LOG/ui_online$mode.log "0 failure"
 done

@@ -3,7 +3,7 @@ extends RefCounted
 ## Shared between client and server.
 
 const PROTOCOL := 1
-const DEFAULT_SERVER := "ws://localhost:8080"
+const DEFAULT_SERVER := "wss://classwars-server-production.up.railway.app"
 
 
 ## Fingerprint of the card data: client and server must use identical cards.
