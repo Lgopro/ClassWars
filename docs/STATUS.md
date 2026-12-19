@@ -1,8 +1,18 @@
 # CLASS WARS — Project Status
 
-**Version 2.8, playable from start to finish.** Engine: Godot 4.3, GDScript.
+**Version 2.9, playable from start to finish.** Engine: Godot 4.3, GDScript.
 
 ## Changelog
+
+* **v2.9 — Free browser version for CrazyGames.** A second web build ("Web (CrazyGames)" export preset, feature tag
+  `free_version`) with no Deck Builder. Every class instead has two fixed 50-card decks, both holding all 20 class cards:
+  * **Offensive deck** — cheap, fast-hitting creatures and direct damage (Swift, Flurry, Marksman).
+  * **Defensive deck** — Guard creatures, healing, shields and big late-game creatures.
+  * The 30 general cards of each deck are picked by `tools/gen_preset_decks.py` (style score + mana curve) and stored in
+    `data/preset_decks.json`. AI-vs-AI check, 288 games each: Offensive vs Defensive wins 49.7% on Hard, 45.8% on Normal.
+  * The computer plays one of its class's two decks. Online works with everyone, because the server already accepts
+    any legal 50-card deck and the card data (and so the online data hash) did not change.
+  * The full version is unchanged apart from the version number.
 
 * **v2.8 — Original names (no Hearthstone / Warcraft terms).** Only names and text changed; every card's cost, stats
   and effects are identical, and internal ids are unchanged, so saved decks keep working.

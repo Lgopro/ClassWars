@@ -272,6 +272,8 @@ func _build_pick() -> void:
 	dh.add_child(ready_btn)
 	var note := Label.new()
 	note.text = "Your choice is secret: neither player sees the other's class until the match starts. If time runs out, a random class with the standard deck is chosen."
+	if GameConst.is_free_version():
+		note.text = "Your choice is secret: neither player sees the other's class until the match starts. If time runs out, a random class is chosen for you."
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.add_theme_color_override("font_color", Color("#cdbfa6"))
 	v.add_child(note)
@@ -398,6 +400,11 @@ func _choose_class(cls: String) -> void:
 	for c in class_buttons:
 		class_buttons[c].button_pressed = c == cls
 	deck_option.clear()
+	if GameConst.is_free_version():
+		for choice in [PresetDecks.OFFENSIVE, PresetDecks.DEFENSIVE]:
+			deck_option.add_item(PresetDecks.label(choice), choice)
+		deck_option.selected = 0
+		return
 	deck_option.add_item("Standard deck", 0)
 	for s in range(1, DeckStorage.SLOTS + 1):
 		var d := DeckStorage.get_deck("player", cls, s)

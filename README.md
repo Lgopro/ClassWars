@@ -241,3 +241,11 @@ pick. Regenerate with `python3 tools/cardart/gen_class_art.py`.
 * Fonts: **Cinzel** (© The Cinzel Project Authors) and **Crimson Text**
   (© The Crimson Text Project Authors), both under the SIL Open Font License 1.1 — see `assets/fonts/*-OFL.txt`.
 * Engine: Godot Engine (MIT license).
+
+## Free browser version (CrazyGames)
+
+`Project → Export → Web (CrazyGames)` builds the free version into `build/crazygames/`: the same game without the
+Deck Builder, where every class has a fixed **Offensive** and **Defensive** deck (both with all 20 class cards).
+The switch is the `free_version` feature tag of that export preset (or `CW_FREE=1` when running from the editor or tests).
+To change the decks, edit `tools/gen_preset_decks.py` and run `python3 tools/gen_preset_decks.py`.
+Test: `CW_FREE=1 godot --path . -s tests/ui_free.gd`.

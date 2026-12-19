@@ -33,7 +33,17 @@ func _init() -> void:
 					deck_a = AIDeckBuilder.build(ca, custom_a.substr(3), seed_v)
 				elif custom_a != "":
 					deck_a = _random_deck(ca, custom_a, seed_v)
-				var m := Match.create(ca, cb, seed_v, -1, deck_a, [])
+				var deck_b: Array = []
+				# PRESET_A / PRESET_B = offensive | defensive: the free version's fixed decks.
+				for pair in [["PRESET_A", ca, 0], ["PRESET_B", cb, 1]]:
+					var style := OS.get_environment(pair[0])
+					if style != "":
+						var d: Array = PresetDecks.get_deck(pair[1], PresetDecks.OFFENSIVE if style == "offensive" else PresetDecks.DEFENSIVE).cards
+						if pair[2] == 0:
+							deck_a = d
+						else:
+							deck_b = d
+				var m := Match.create(ca, cb, seed_v, -1, deck_a, deck_b)
 				var ais := [AIPlayer.new(da, 0, seed_v * 3), AIPlayer.new(db, 1, seed_v * 7)]
 				var safety := 0
 				while not m.state.is_over() and safety < 200:

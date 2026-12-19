@@ -54,6 +54,12 @@ const KEYWORD_TEXT := {
 }
 
 
+## The free browser version (CrazyGames): no Deck Builder, fixed Offensive / Defensive decks.
+## On when the export has the "free_version" feature tag, or CW_FREE=1 (tests).
+static func is_free_version() -> bool:
+	return OS.has_feature("free_version") or OS.get_environment("CW_FREE") == "1"
+
+
 static func keyword_name(k: String) -> String:
 	return KEYWORD_NAME.get(k, k.capitalize())
 

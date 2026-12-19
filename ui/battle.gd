@@ -64,6 +64,7 @@ var lp_fired := false
 var safe_l := 0.0
 var safe_r := 0.0
 var ai_deck_cards: Array = []
+var ai_deck_name: String = "Standard deck"
 # Online play
 var enemy_name := "Enemy"
 var net_queue: Array = []
@@ -352,7 +353,11 @@ func _start_match() -> void:
 	var seed_v: int = Settings.match_seed
 	var my_deck := DeckStorage.resolve("player", Settings.player_class, Settings.player_deck_choice)
 	var ai_deck := {"name": "Standard deck", "cards": []}
-	if not my_deck.cards.is_empty():
+	if PresetDecks.is_preset(Settings.player_deck_choice):
+		# Free version: the computer plays one of its class's two fixed decks, picked from the match seed.
+		var pick := PresetDecks.OFFENSIVE if posmod(seed_v if seed_v >= 0 else randi(), 2) == 0 else PresetDecks.DEFENSIVE
+		ai_deck = DeckStorage.resolve("ai", Settings.ai_class, pick)
+	elif not my_deck.cards.is_empty():
 		# The player brought a custom deck: the computer builds its own for this match.
 		var build_label := Label.new()
 		build_label.text = "The enemy %s is building its deck…" % Art.class_name_of(Settings.ai_class)
@@ -372,6 +377,7 @@ func _start_match() -> void:
 		ai_deck = {"name": "Computer-built custom deck", "cards": result}
 		build_label.queue_free()
 	ai_deck_cards = ai_deck.cards if not ai_deck.cards.is_empty() else CardDB.deck_list(Settings.ai_class)
+	ai_deck_name = ai_deck.name
 	game = Match.create(Settings.player_class, Settings.ai_class, seed_v, -1, my_deck.cards, ai_deck.cards)
 	ai = AIPlayer.new(Settings.difficulty, AI_SEAT)
 	var first := game.state.active
@@ -1729,8 +1735,8 @@ func _show_enemy_deck() -> void:
 	var vb := VBoxContainer.new()
 	discard_popup.add_child(vb)
 	var t := Label.new()
-	var built := Settings.player_deck_choice > 0
-	t.text = "Enemy %s deck (%s)" % [Art.class_name_of(Settings.ai_class), "built by the computer" if built else "standard deck"]
+	var built := Settings.player_deck_choice > 0 and not PresetDecks.is_preset(Settings.player_deck_choice)
+	t.text = "Enemy %s deck (%s)" % [Art.class_name_of(Settings.ai_class), "built by the computer" if built else ai_deck_name.to_lower()]
 	if Settings.online:
 		t.text = "%s's %s deck" % [enemy_name, Art.class_name_of(game.state.players[AI_SEAT].class_id)]
 	t.add_theme_font_override("font", Art.title_font())

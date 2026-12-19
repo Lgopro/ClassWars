@@ -111,6 +111,8 @@ func _ready() -> void:
 		Settings.builder_class = selected
 		get_tree().change_scene_to_file("res://scenes/deck_builder.tscn"))
 	decks.add_child(edit)
+	if GameConst.is_free_version():
+		edit.visible = false  # no Deck Builder in the free version
 
 	var bottom := HBoxContainer.new()
 	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -187,6 +189,9 @@ func _select(cls: String) -> void:
 	var uses := "Unlimited uses per turn" if int(a.uses_per_turn) == 0 else "Once per turn"
 	info_text.text = "[i]%s[/i]\n\n%s\n\n[b]Class ability — %s[/b] (%s · %s)\n%s\n\n[color=#b8adc9]Standard deck: 30 general cards + 20 %s cards. Build your own in Edit Decks.[/color]" % [
 		info.tagline, info.playstyle, a.name, cost, uses, a.description, info.name]
+	if GameConst.is_free_version():
+		info_text.text = info_text.text.replace("Standard deck: 30 general cards + 20 %s cards. Build your own in Edit Decks." % info.name,
+			"Two ready decks: Offensive and Defensive. Both use all 20 %s cards." % info.name)
 	for ch in preview_box.get_children():
 		ch.queue_free()
 	var ids := CardDB.class_ids(cls)
@@ -211,6 +216,12 @@ func _refresh_deck_options() -> void:
 	if my_deck_option == null:
 		return
 	my_deck_option.clear()
+	if GameConst.is_free_version():
+		for choice in [PresetDecks.OFFENSIVE, PresetDecks.DEFENSIVE]:
+			my_deck_option.add_item(PresetDecks.label(choice), choice)
+		my_deck_option.selected = 1 if Settings.player_deck_choice == PresetDecks.DEFENSIVE else 0
+		_update_deck_note()
+		return
 	my_deck_option.add_item("Standard deck", 0)
 	var pick := 0
 	for s in range(1, DeckStorage.SLOTS + 1):
@@ -229,7 +240,10 @@ func _refresh_deck_options() -> void:
 func _update_deck_note() -> void:
 	if deck_note == null:
 		return
-	if my_deck_option.get_item_id(my_deck_option.selected) == 0:
+	var choice := my_deck_option.get_item_id(my_deck_option.selected)
+	if PresetDecks.is_preset(choice):
+		deck_note.text = PresetDecks.description(choice)
+	elif choice == 0:
 		deck_note.text = "Standard deck: the computer also uses its class's standard deck."
 	else:
 		deck_note.text = "Custom deck: the computer will build its own custom deck for this match (revealed after the match)."

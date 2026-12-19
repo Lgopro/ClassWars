@@ -51,6 +51,8 @@ func _ready() -> void:
 	center.add_child(spacer)
 
 	var items := [["Play", _on_play], ["Play Online", _on_online], ["Deck Builder", _on_decks], ["How to Play", _on_help], ["Settings", _on_settings]]
+	if GameConst.is_free_version():
+		items.remove_at(2)  # the free version has fixed decks only
 	# Browsers and iOS don't let apps close themselves, so Quit is only offered elsewhere.
 	if not OS.has_feature("web") and not OS.has_feature("ios"):
 		items.append(["Quit", _on_quit])
@@ -64,7 +66,7 @@ func _ready() -> void:
 		center.add_child(b)
 
 	var foot := Label.new()
-	foot.text = "v2.8  ·  Single-player and online  ·  Made with Godot"
+	foot.text = "v2.9%s  ·  Single-player and online  ·  Made with Godot" % ("  ·  Free version" if GameConst.is_free_version() else "")
 	foot.add_theme_font_size_override("font_size", 16)
 	foot.add_theme_color_override("font_color", Color(1, 1, 1, 0.45))
 	add_child(foot)
@@ -116,6 +118,10 @@ func _on_help() -> void:
 [b]Custom decks:[/b] in the Deck Builder you can save two 50-card decks per class. Use any of the 130 general cards (including 100 expansion cards) and up to 20 class cards (copies count), max 2 copies per card and 1 per Legendary. Pick your deck before a match; with a custom deck, the computer builds its own deck for the match (shown afterwards). Empty or unfinished slots use the standard deck.
 
 Hover over any card, creature or bearer to see full details. Right-click or Esc cancels."""
+	if GameConst.is_free_version():
+		var i0 := t.text.find("[b]Custom decks:[/b]")
+		var i1 := t.text.find("\n", i0)
+		t.text = t.text.substr(0, i0) + "[b]Decks:[/b] every class has two ready decks with all 20 of its class cards. The [b]Offensive[/b] deck is fast and aggressive; the [b]Defensive[/b] deck protects, heals and wins the long game. The computer also uses one of its class's two decks." + t.text.substr(i1)
 	vb.add_child(t)
 	var close := Button.new()
 	close.text = "Close"

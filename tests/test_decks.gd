@@ -255,3 +255,46 @@ func test_deck_names_must_differ() -> void:
 	check(DeckStorage.rename_deck("player", "warrior", 1, "Fire") != "", "rename to an existing name refused")
 	eq(DeckStorage.rename_deck("player", "mage", 1, "fire"), "", "a deck may keep (or re-case) its own name")
 	eq(DeckStorage.save_deck("player", "mage", 1, "fire", _std_only()), "", "re-saving with its own name is fine")
+
+
+# ---------------------------------------------------------------- v2.9 free version: fixed decks
+
+func test_preset_decks_are_legal_and_use_all_class_cards() -> void:
+	for cls in GameConst.CLASSES:
+		for choice in [PresetDecks.OFFENSIVE, PresetDecks.DEFENSIVE]:
+			var d := PresetDecks.get_deck(cls, choice)
+			check(not d.is_empty(), "%s %d exists" % [cls, choice])
+			eq(d.cards.size(), 50, "%s %s size" % [cls, d.name])
+			eq(DeckRules.validate(cls, d.cards).size(), 0, "%s %s legal" % [cls, d.name])
+			for id in CardDB.class_ids(cls):
+				check(d.cards.has(id), "%s %s holds class card %s" % [cls, d.name, id])
+
+
+func test_preset_decks_differ_by_style() -> void:
+	for cls in GameConst.CLASSES:
+		var off: Array = PresetDecks.get_deck(cls, PresetDecks.OFFENSIVE).cards
+		var dfn: Array = PresetDecks.get_deck(cls, PresetDecks.DEFENSIVE).cards
+		check(off != dfn, cls + " decks differ")
+		var avg := func(cards: Array) -> float:
+			var t := 0
+			for c in cards:
+				t += int(CardDB.get_card(c).cost)
+			return float(t) / cards.size()
+		check(avg.call(off) < avg.call(dfn), cls + " offensive deck is cheaper on average")
+		var guards := func(cards: Array) -> int:
+			var n := 0
+			for c in cards:
+				if CardDB.get_card(c).get("keywords", []).has("guard"):
+					n += 1
+			return n
+		check(guards.call(dfn) > guards.call(off), cls + " defensive deck has more Guard creatures")
+
+
+func test_resolve_returns_preset_decks() -> void:
+	var d := DeckStorage.resolve("player", "cleric", PresetDecks.DEFENSIVE)
+	eq(d.name, "Defensive deck", "name")
+	eq(d.cards.size(), 50, "cards")
+	var o := DeckStorage.resolve("player", "cleric", PresetDecks.OFFENSIVE)
+	eq(o.name, "Offensive deck", "name")
+	var m := Match.create("cleric", "warlock", 7, -1, o.cards, d.cards)
+	check(m != null and m.state.players[0].deck.size() > 0, "a match starts with preset decks")

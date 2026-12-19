@@ -19,6 +19,8 @@ for t in ui_playthrough ui_decks ui_focus ui_concede ui_mage ui_music; do
   timeout 600 xvfb-run -a -s "-screen 0 ${RES:-1600x900}x24" godot --path . --rendering-driver opengl3 -s tests/$t.gd > $LOG/$t.log 2>&1
   check "$t (desktop)" $LOG/$t.log "0 failure\|failed=0"
 done
+CW_FREE=1 timeout 600 xvfb-run -a -s "-screen 0 ${RES:-1600x900}x24" godot --path . --rendering-driver opengl3 -s tests/ui_free.gd > $LOG/ui_free.log 2>&1
+check "ui_free (free version)" $LOG/ui_free.log "0 failure"
 for t in ui_touch ui_concede ui_mage ui_music; do
   CW_TOUCH=1 RES=1200x540 timeout 600 xvfb-run -a -s "-screen 0 ${RES:-1600x900}x24" godot --path . --rendering-driver opengl3 -s tests/$t.gd > $LOG/${t}_touch.log 2>&1
   check "$t (touch)" $LOG/${t}_touch.log "0 failure\|failed=0"

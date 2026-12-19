@@ -126,8 +126,14 @@ static func valid_slots(owner: String, class_id: String) -> Array:
 
 
 ## Resolves a deck choice to a card list. choice: 0 = standard, 1..SLOTS = that slot,
+## PresetDecks.OFFENSIVE / DEFENSIVE = the free version's fixed decks,
 ## -1 = random among saved decks. Empty / invalid choices fall back to the standard deck ([]).
 static func resolve(owner: String, class_id: String, choice: int, rng: RandomNumberGenerator = null) -> Dictionary:
+	if PresetDecks.is_preset(choice):
+		var p := PresetDecks.get_deck(class_id, choice)
+		if not p.is_empty() and DeckRules.is_valid(class_id, p.cards):
+			return p
+		return {"name": "Standard deck", "cards": []}
 	var slot := choice
 	if choice < 0:
 		var opts := valid_slots(owner, class_id)
