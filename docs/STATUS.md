@@ -1,8 +1,12 @@
 # CLASS WARS — Project Status
 
-**Version 2.9, playable from start to finish.** Engine: Godot 4.3, GDScript.
+**Version 2.9.1, playable from start to finish.** Engine: Godot 4.3, GDScript.
 
 ## Changelog
+
+* **v2.9.1 — Free version is single-player, and also for Windows and Linux.** The free version no longer has
+  Play Online. New export presets "Windows Desktop (Free)" and "Linux (Free)" (feature tag `free_version`) build it
+  for desktop, next to "Web (CrazyGames)". The full versions are unchanged.
 
 * **v2.9 — Free browser version for CrazyGames.** A second web build ("Web (CrazyGames)" export preset, feature tag
   `free_version`) with no Deck Builder. Every class instead has two fixed 50-card decks, both holding all 20 class cards:

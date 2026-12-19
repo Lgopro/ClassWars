@@ -244,7 +244,8 @@ pick. Regenerate with `python3 tools/cardart/gen_class_art.py`.
 
 ## Free browser version (CrazyGames)
 
-`Project → Export → Web (CrazyGames)` builds the free version into `build/crazygames/`: the same game without the
+`Project → Export → Web (CrazyGames)`, `Windows Desktop (Free)` and `Linux (Free)` build the free version into
+`build/crazygames/`, `build/windows_free/` and `build/linux_free/`: the same game, single-player only (no Play Online) and without the
 Deck Builder, where every class has a fixed **Offensive** and **Defensive** deck (both with all 20 class cards).
 The switch is the `free_version` feature tag of that export preset (or `CW_FREE=1` when running from the editor or tests).
 To change the decks, edit `tools/gen_preset_decks.py` and run `python3 tools/gen_preset_decks.py`.

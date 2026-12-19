@@ -34,7 +34,7 @@ func run() -> void:
 	await _frames(20)
 	var menu := current_scene
 	_check(_visible_button(menu, "Play") != null, "main menu has Play")
-	_check(_visible_button(menu, "Play Online") != null, "main menu has Play Online")
+	_check(_visible_button(menu, "Play Online") == null, "main menu has no Play Online")
 	_check(_visible_button(menu, "Deck Builder") == null, "main menu has no Deck Builder")
 
 	change_scene_to_file("res://scenes/class_select.tscn")

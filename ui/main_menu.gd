@@ -52,7 +52,8 @@ func _ready() -> void:
 
 	var items := [["Play", _on_play], ["Play Online", _on_online], ["Deck Builder", _on_decks], ["How to Play", _on_help], ["Settings", _on_settings]]
 	if GameConst.is_free_version():
-		items.remove_at(2)  # the free version has fixed decks only
+		# The free version is single-player with fixed decks: no Online, no Deck Builder.
+		items = items.filter(func(it): return it[0] != "Play Online" and it[0] != "Deck Builder")
 	# Browsers and iOS don't let apps close themselves, so Quit is only offered elsewhere.
 	if not OS.has_feature("web") and not OS.has_feature("ios"):
 		items.append(["Quit", _on_quit])
@@ -66,7 +67,7 @@ func _ready() -> void:
 		center.add_child(b)
 
 	var foot := Label.new()
-	foot.text = "v2.9%s  ·  Single-player and online  ·  Made with Godot" % ("  ·  Free version" if GameConst.is_free_version() else "")
+	foot.text = "v2.9.1  ·  Free version  ·  Single-player  ·  Made with Godot" if GameConst.is_free_version() else "v2.9.1  ·  Single-player and online  ·  Made with Godot"
 	foot.add_theme_font_size_override("font_size", 16)
 	foot.add_theme_color_override("font_color", Color(1, 1, 1, 0.45))
 	add_child(foot)
