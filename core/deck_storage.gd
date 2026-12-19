@@ -58,7 +58,7 @@ static func save_deck(owner: String, class_id: String, slot: int, name: String, 
 		return errors[0]
 	var nm := name.strip_edges()
 	if nm == "":
-		nm = "%s Deck %d" % [class_id.capitalize(), slot]
+		nm = "%s Deck %d" % [CardDB.get_class_info(class_id).get("name", class_id.capitalize()), slot]
 	var nerr := name_error(owner, nm, class_id, slot)
 	if nerr != "":
 		return nerr
@@ -87,7 +87,7 @@ static func name_error(owner: String, name: String, class_id: String, slot: int)
 				continue
 			var d := get_deck(owner, cls, s)
 			if not d.is_empty() and d.name.to_lower() == nm.to_lower():
-				return "You already have a deck called \"%s\" (%s Deck %d)." % [d.name, cls.capitalize(), s]
+				return "You already have a deck called \"%s\" (%s Deck %d)." % [d.name, CardDB.get_class_info(cls).get("name", cls.capitalize()), s]
 	return ""
 
 

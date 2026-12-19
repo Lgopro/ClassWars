@@ -154,14 +154,14 @@ func test_simultaneous_bearer_death_is_draw() -> void:
 	var m := sandbox("warlock", "warrior")
 	bearer(m, 0).hp = 3
 	bearer(m, 1).hp = 3
-	ok(m.play_card(give(m, 0, "WLK_007"), -1, -1))  # Hellfire: 3 damage to ALL characters
+	ok(m.play_card(give(m, 0, "WLK_007"), -1, -1))  # Brimstone Storm: 3 damage to ALL characters
 	eq(m.state.winner, GameConst.Winner.DRAW)
 
 
 func test_spell_target_validation() -> void:
 	var m := sandbox("mage", "warrior")
 	var friendly := put(m, 0, "STD_001")
-	var i := give(m, 0, "MAG_007")  # Fireball: enemy_any
+	var i := give(m, 0, "MAG_007")  # Blazing Orb: enemy_any
 	rejected(m.play_card(i, -1, friendly.uid), "fireball at friendly")
 	rejected(m.play_card(i), "fireball without a target")
 	ok(m.play_card(i, -1, bearer(m, 1).uid))
@@ -171,14 +171,14 @@ func test_spell_target_validation() -> void:
 
 func test_spell_without_valid_target_cannot_be_played() -> void:
 	var m := sandbox("mage", "warrior")
-	var i := give(m, 0, "MAG_014")  # Combustion: enemy creature
+	var i := give(m, 0, "MAG_014")  # Kindle: enemy creature
 	rejected(m.play_card(i), "no enemy creatures")
 	eq(m.state.players[0].mana, 10)
 
 
 func test_battlecry_target_optional_when_none_exist() -> void:
 	var m := sandbox()
-	ok(m.play_card(give(m, 0, "STD_026")), "Frost Wyvern with no enemy creatures")
+	ok(m.play_card(give(m, 0, "STD_026")), "Sleet Wyvern with no enemy creatures")
 	var e := put(m, 1, "STD_001")
 	m.state.players[0].mana = 10
 	rejected(m.play_card(give(m, 0, "STD_026")), "target required when one exists")

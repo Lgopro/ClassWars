@@ -7,14 +7,14 @@
       "description": "Deal exactly 2 damage to the enemy bearer. Ignores creatures and shields; cannot be blocked."}
   },
   "mage": {
-    "name": "Mage", "color": "#4a6fd1", "accent": "#a9c4ff", "icon": "class_mage",
+    "name": "Arcanist", "color": "#4a6fd1", "accent": "#a9c4ff", "icon": "class_mage",
     "tagline": "Burn the whole board.",
     "playstyle": "Area damage, spell combinations and powerful but fragile creatures that control the battlefield.",
     "ability": {"id": "arcane_spark", "name": "Arcane Spark", "mana_cost": 2, "hp_cost": 0, "target": "any", "uses_per_turn": 1,
       "description": "Deal 1 damage to an enemy creature or the enemy bearer (ignores Guard), or give a friendly creature or your bearer 1 shield."}
   },
   "warrior": {
-    "name": "Warrior", "color": "#b5452f", "accent": "#f0b27a", "icon": "class_warrior",
+    "name": "Vanguard", "color": "#b5452f", "accent": "#f0b27a", "icon": "class_warrior",
     "tagline": "Unbreakable. Unstoppable.",
     "playstyle": "Defense, high-HP creatures, stacking shields and a dominating late game.",
     "ability": {"id": "iron_defense", "name": "Iron Defense", "mana_cost": 2, "hp_cost": 0, "target": "", "uses_per_turn": 1,
@@ -28,7 +28,7 @@
       "description": "Restore 2 HP to a damaged friendly character (creature or your bearer). Cannot exceed max HP."}
   },
   "warlock": {
-    "name": "Warlock", "color": "#7b3fa0", "accent": "#d7a6f5", "icon": "class_warlock",
+    "name": "Occultist", "color": "#7b3fa0", "accent": "#d7a6f5", "icon": "class_warlock",
     "tagline": "Power has a price. Pay it.",
     "playstyle": "Sacrifice, card advantage and powerful effects paid for with your own health. Risk versus reward.",
     "ability": {"id": "dark_knowledge", "name": "Dark Knowledge", "mana_cost": 2, "hp_cost": 2, "target": "", "uses_per_turn": 0,

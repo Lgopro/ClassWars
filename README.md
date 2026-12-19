@@ -8,7 +8,7 @@ and bring the enemy class bearer from 30 HP to 0 before the AI does the same to 
 * Online lobby: see who's online / in a game, challenge players, secret class & deck picks, server-run matches
 * Web version (any browser, including iPhone Safari) and touch controls for phones and tablets
 * 130 general cards: the original 30 (in every normal deck) + 100 expansion cards for custom decks
-* 250 cards total plus 14 tokens; new mechanics Windfury, Elusive, Silence and Take Control
+* 250 cards total plus 14 tokens; new mechanics Flurry, Veiled, Nullify and Take Control
 * AI opponent with Easy / Normal / Hard difficulty
 * Deck Builder: 2 custom 50-card decks per class; with a custom deck, the computer builds its own deck to match
 * Main menu, class selection, battlefield, victory/defeat screens, pause menu, rematch
@@ -121,7 +121,7 @@ Rules summary: 1 mana on your first turn, +1 max mana per turn (max 10), full re
 Creatures can't attack on the turn they're summoned, attack once per turn, and trade damage both ways.
 Creatures can attack the enemy bearer directly unless the enemy controls a **Guard** creature; Guards must
 be destroyed first; no creature can skip this, not even Marksman (only class abilities such as Precision Shot and Arcane Spark ignore Guards). Marksman creatures deal +1 damage when they attack the enemy bearer. Other creatures never block. Shields absorb damage before HP. Drawing from an empty deck causes
-escalating fatigue damage. Full rules, assumptions and architecture: `docs/DESIGN.md`.
+escalating exhaustion damage. Full rules, assumptions and architecture: `docs/DESIGN.md`.
 
 ## If the game closes unexpectedly
 

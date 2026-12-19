@@ -86,12 +86,19 @@ Character (bearer or creature)
   "keywords": ["guard"], "spell_power": 1,
   "target": "enemy_any",               // optional: what the player must choose on play
   "effects": [ {"trigger":"play", "action":"damage", "target":"chosen", "amount":2} ],
-  "art": "flame", "description": "Battlecry: deal 2 damage.", "flavor": "…"
+  "art": "flame", "description": "Arrival: deal 2 damage.", "flavor": "…"
 }
 ```
 
 * `type`: `creature` or `spell`. Spells have no attack/HP and go to the discard pile after resolving.
 * `rarity`: common / rare / epic / legendary (frame gem colour).
+* **Player-facing names (v2.8).** Internal ids in data and code are unchanged (saves, art files and the
+  network protocol depend on them); only the text players see changed. Classes: `mage` = **Arcanist**,
+  `warrior` = **Vanguard**, `warlock` = **Occultist** (Archer, Cleric, Alchemist unchanged). Keywords: `charge` = **Swift**,
+  `windfury` = **Flurry**, `lifesteal` = **Drain**, `elusive` = **Veiled** (Guard, Barrier, Marksman, Venom unchanged).
+  Card text: play trigger = **Arrival:**, `spell_power` = **Spell Boost +N**, `silence` = **Nullify**, the spell-cast
+  condition = **Follow-up:**, deck-out damage = **Exhaustion**. Display names live in `GameConst.KEYWORD_NAME`,
+  `data/classes.json` and `tools/author_cards.py`.
 * **Keywords** (v1.3 adds `windfury` and `elusive`, trigger `damaged`, actions `silence` and `take_control`): `charge` (may attack the turn it is summoned), `guard` (protects its bearer:
   enemy creatures must attack Guard creatures before other creatures or the bearer), `barrier` (prevents the next instance of damage),
   `lifesteal` (damage dealt heals its bearer), `marksman` (v2.2: deals +1 damage when it attacks the enemy bearer; it no longer bypasses Guard — the old rule: may attack the enemy bearer

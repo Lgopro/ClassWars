@@ -96,13 +96,13 @@ func test_stun_lasts_through_owners_next_turn() -> void:
 func test_turn_start_and_end_triggers() -> void:
 	var m := sandbox("cleric", "archer")
 	bearer(m, 0).hp = 20
-	put(m, 0, "CLR_006")  # Lightwell: start of turn restore 3 to bearer
+	put(m, 0, "CLR_006")  # Font of Dawn: start of turn restore 3 to bearer
 	ok(m.end_turn())
 	put(m, 1, "ARC_017")  # Ballista: end of turn 3 dmg random enemy
 	var enemy_total_before: int = bearer(m, 0).hp + m.state.players[0].board[0].hp
 	ok(m.end_turn())
 	var after: int = bearer(m, 0).hp + (m.state.players[0].board[0].hp if m.state.players[0].board[0] else 0)
-	# Ballista dealt 3 at end of p1 turn, then Lightwell healed 3 at start of p0 turn.
+	# Ballista dealt 3 at end of p1 turn, then Font of Dawn healed 3 at start of p0 turn.
 	check(after <= enemy_total_before, "ballista + lightwell resolved")
 	check(bearer(m, 0).hp >= 20, "lightwell healed")
 

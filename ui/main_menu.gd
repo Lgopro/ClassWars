@@ -64,7 +64,7 @@ func _ready() -> void:
 		center.add_child(b)
 
 	var foot := Label.new()
-	foot.text = "v2.7.4  ·  Single-player and online  ·  Made with Godot"
+	foot.text = "v2.8  ·  Single-player and online  ·  Made with Godot"
 	foot.add_theme_font_size_override("font_size", 16)
 	foot.add_theme_color_override("font_color", Color(1, 1, 1, 0.45))
 	add_child(foot)
@@ -107,11 +107,11 @@ func _on_help() -> void:
 
 [b]Playing cards:[/b] drag a card from your hand onto one of your 5 battlefield slots (or double-click it). Cards that need a target ask you to click one.
 
-[b]Attacking:[/b] creatures can't attack on the turn they are summoned. Click a ready creature (green glow), then an enemy. Combat damage is dealt both ways. Creatures may attack the enemy bearer directly — unless the enemy has a [b]Guard[/b] creature. Guards must be destroyed first — every creature must obey this, including Marksman. Class abilities (such as the Archer's Precision Shot and the Mage's Arcane Spark) ignore Guards. [b]Marksman[/b] creatures deal +1 damage when they attack the enemy bearer.
+[b]Attacking:[/b] creatures can't attack on the turn they are summoned (unless they are [b]Swift[/b]). Click a ready creature (green glow), then an enemy. Combat damage is dealt both ways. Creatures may attack the enemy bearer directly — unless the enemy has a [b]Guard[/b] creature. Guards must be destroyed first — every creature must obey this, including Marksman. Class abilities (such as the Archer's Precision Shot and the Arcanist's Arcane Spark) ignore Guards. [b]Marksman[/b] creatures deal +1 damage when they attack the enemy bearer.
 
 [b]Shields[/b] absorb damage before HP. [b]Guard[/b] creatures must be attacked first.
 
-[b]Empty deck:[/b] drawing from an empty deck causes fatigue damage (1, then 2, then 3…).
+[b]Empty deck:[/b] drawing from an empty deck causes exhaustion damage (1, then 2, then 3…).
 
 [b]Custom decks:[/b] in the Deck Builder you can save two 50-card decks per class. Use any of the 130 general cards (including 100 expansion cards) and up to 20 class cards (copies count), max 2 copies per card and 1 per Legendary. Pick your deck before a match; with a custom deck, the computer builds its own deck for the match (shown afterwards). Empty or unfinished slots use the standard deck.
 

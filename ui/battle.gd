@@ -1194,7 +1194,7 @@ func _animate(events: Array) -> void:
 				if e.absorbed > 0:
 					fx.float_text(pos + Vector2(0, 34), "-%d shield" % e.absorbed, Art.SHIELD_BLUE, 24)
 				if e.kind == "fatigue":
-					fx.float_text(pos - Vector2(0, 50), "Fatigue!", Color("#c9a0ff"), 26)
+					fx.float_text(pos - Vector2(0, 50), "Exhausted!", Color("#c9a0ff"), 26)
 				Sfx.play("hit", randf_range(0.9, 1.1))
 				await _wait(0.12)
 			"heal":
@@ -1272,7 +1272,7 @@ func _animate(events: Array) -> void:
 				_log("%s's hand was full — [b]%s[/b] burned." % [_who(e.player), _cname(e.card)])
 				fx.float_text((player_pile.position if e.player == HUMAN else enemy_pile.position) + Vector2(60, 60), "Burned!", Color("#ffae6a"), 26)
 			"fatigue":
-				_log("%s is fatigued: %d damage." % [_who(e.player), e.amount])
+				_log("%s is exhausted: %d damage." % [_who(e.player), e.amount])
 				Sfx.play("fatigue")
 			"buff":
 				var parts: Array = []
@@ -1288,7 +1288,7 @@ func _animate(events: Array) -> void:
 					tv.update_from(c)
 				await _wait(0.1)
 			"keyword":
-				fx.float_text(_char_center(e.target), e.keyword.capitalize() + "!", Color("#ffe08a"), 24)
+				fx.float_text(_char_center(e.target), GameConst.keyword_name(e.keyword) + "!", Color("#ffe08a"), 24)
 				var tv := _view_of(e.target)
 				var c := game.state.get_character(e.target)
 				if tv is UnitView and c != null:
@@ -1308,7 +1308,7 @@ func _animate(events: Array) -> void:
 					tv.queue_redraw()
 				Sfx.play("shield", 1.2)
 			"silence":
-				fx.float_text(_char_center(e.target), "Silenced", Color("#e0e0ff"), 26)
+				fx.float_text(_char_center(e.target), "Nullified", Color("#e0e0ff"), 26)
 				var tv := _view_of(e.target)
 				var c := game.state.get_character(e.target)
 				if tv is UnitView and c != null:
@@ -1458,14 +1458,14 @@ func _show_card_detail(card_id: String, extra: String = "") -> void:
 	for k in card.get("keywords", []):
 		lines.append("[b]%s[/b]" % GameConst.KEYWORD_TEXT.get(k, k))
 	var desc: String = card.get("description", "")
-	if desc.contains("ilence"):
-		lines.append("[b]Silence:[/b] removes a creature's keywords, abilities and spell damage.")
+	if desc.contains("ullif"):
+		lines.append("[b]Nullify:[/b] removes a creature's keywords, abilities and Spell Boost.")
 	if desc.contains("survives damage"):
 		lines.append("[b]Survives damage:[/b] triggers each time it takes damage and lives.")
 	if card.get("set", "core") == "expansion":
 		lines.append("[color=#9fd0ff]Expansion card — available in custom decks.[/color]")
 	if int(card.get("spell_power", 0)) > 0:
-		lines.append("[b]Spell Damage +%d:[/b] your spells deal %d extra damage." % [card.spell_power, card.spell_power])
+		lines.append("[b]Spell Boost +%d:[/b] your spells deal %d extra damage." % [card.spell_power, card.spell_power])
 	if card.get("flavor", "") != "":
 		lines.append("[i][color=#b9ad95]%s[/color][/i]" % card.flavor)
 	lines.append("[color=#8f8799]%s · %s · %s[/color]" % [card.id, card.rarity.capitalize(), Art.class_name_of(card["class"])])
@@ -1493,13 +1493,13 @@ func _show_unit_detail(v: UnitView) -> void:
 	if c.attacks_this_turn >= c.max_attacks():
 		status.append("Already attacked this turn.")
 	elif c.attacks_this_turn > 0:
-		status.append("Can attack once more this turn (Windfury).")
+		status.append("Can attack once more this turn (Flurry).")
 	if c.silenced:
-		status.append("[color=#c8c8ff]Silenced: its keywords and abilities are removed.[/color]")
+		status.append("[color=#c8c8ff]Nullified: its keywords and abilities are removed.[/color]")
 	var kws: Array = []
 	for k in c.keywords:
 		if not CardDB.get_card(c.card_id).get("keywords", []).has(k):
-			kws.append(k.capitalize())
+			kws.append(GameConst.keyword_name(k))
 	if not kws.is_empty():
 		status.append("Gained: " + ", ".join(kws))
 	_show_card_detail(c.card_id, "\n".join(status))

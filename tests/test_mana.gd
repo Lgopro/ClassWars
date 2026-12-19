@@ -40,7 +40,7 @@ func test_mana_fully_restored_at_turn_start() -> void:
 func test_cannot_spend_more_than_available() -> void:
 	var m := sandbox()
 	m.state.players[0].mana = 3
-	var i := give(m, 0, "STD_017")  # Ogre Brute, cost 4
+	var i := give(m, 0, "STD_017")  # Stonefist Brute, cost 4
 	rejected(m.play_card(i), "4-cost card with 3 mana")
 	eq(m.state.players[0].mana, 3, "mana unchanged")
 	eq(m.state.players[0].hand.size(), 1, "card stays in hand")

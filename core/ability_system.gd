@@ -78,7 +78,7 @@ static func validate(state: GameState, player: int, target_uid: int = -1) -> Str
 				"divine_healing":
 					return "Choose a damaged friendly character."
 				"arcane_spark":
-					return "Elusive creatures can't be chosen by enemy abilities."
+					return "Veiled creatures can't be chosen by enemy abilities."
 			return "Invalid target."
 	return ""
 

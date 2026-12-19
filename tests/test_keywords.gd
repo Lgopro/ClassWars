@@ -121,7 +121,7 @@ func test_elusive_cannot_be_targeted_by_enemy() -> void:
 	var m := sandbox("mage", "warrior")
 	var e := put(m, 1, "GEN_013")  # Ash Crow elusive
 	var plain := put(m, 1, "STD_001")
-	var i := give(m, 0, "MAG_007")  # Fireball
+	var i := give(m, 0, "MAG_007")  # Blazing Orb
 	rejected(m.play_card(i, -1, e.uid), "elusive can't be chosen by enemy spell")
 	check(not m.card_targets(0, "MAG_007").has(e.uid))
 	check(m.card_targets(0, "MAG_007").has(plain.uid))
@@ -129,7 +129,7 @@ func test_elusive_cannot_be_targeted_by_enemy() -> void:
 	ok(m.attack(a.uid, e.uid), "elusive can still be attacked")
 	rejected(m.use_ability(e.uid), "elusive can't be chosen by the enemy's Arcane Spark")
 	ok(m.play_card(give(m, 0, "MAG_012")), "AoE still hits")
-	check(e.is_dead() or e.hp < e.max_hp, "Flamestrike hit the elusive creature")
+	check(e.is_dead() or e.hp < e.max_hp, "Inferno Wave hit the elusive creature")
 
 
 func test_elusive_targetable_by_owner() -> void:
@@ -142,7 +142,7 @@ func test_silence_removes_keywords_and_triggers() -> void:
 	var m := sandbox("mage", "warrior")
 	var g := put(m, 1, "STD_029")    # Bone Colossus: death summons skeletons
 	var t := put(m, 1, "STD_004")    # guard
-	ok(m.play_card(give(m, 0, "GEN_007"), -1, t.uid))  # Silencing Dart
+	ok(m.play_card(give(m, 0, "GEN_007"), -1, t.uid))  # Nullifying Dart
 	check(not t.has_kw("guard"), "guard removed")
 	check(t.silenced)
 	var a := put(m, 0, "STD_013")
@@ -192,5 +192,5 @@ func test_damaged_trigger_chain_terminates() -> void:
 		put(m, 0, "GEN_051")  # Thornwall: survives damage -> 1 damage to random enemy
 		if i < 2:
 			put(m, 1, "GEN_051")
-	ok(m.play_card(give(m, 0, "GEN_023")))  # Firecracker: 1 to all creatures
+	ok(m.play_card(give(m, 0, "GEN_023")))  # Spark Shower: 1 to all creatures
 	check(m.state.events.size() > 0, "resolved")

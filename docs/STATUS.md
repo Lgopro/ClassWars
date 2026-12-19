@@ -1,8 +1,111 @@
 # CLASS WARS — Project Status
 
-**Version 2.7.1, playable from start to finish.** Engine: Godot 4.3, GDScript.
+**Version 2.8, playable from start to finish.** Engine: Godot 4.3, GDScript.
 
 ## Changelog
+
+* **v2.8 — Original names (no Hearthstone / Warcraft terms).** Only names and text changed; every card's cost, stats
+  and effects are identical, and internal ids are unchanged, so saved decks keep working.
+  * Classes: Mage → **Arcanist**, Warrior → **Vanguard**, Warlock → **Occultist** (Archer, Cleric, Alchemist unchanged).
+  * Keywords: Charge → **Swift**, Windfury → **Flurry**, Lifesteal → **Drain**, Elusive → **Veiled**.
+  * Card text: Battlecry → **Arrival**, Silence → **Nullify**, Spell Damage → **Spell Boost**, Combo → **Follow-up**,
+    fatigue → **exhaustion**.
+  * 92 card names changed:
+
+  | ID | Old name | New name |
+  |---|---|---|
+  | ALC_007 | Polymorph | Leaden Curse |
+  | ALC_012 | Acid Ooze | Corrosive Sludge |
+  | ARC_002 | Quick Shot | Snap Shot |
+  | ARC_003 | Hawk Companion | Swiftwing Hawk |
+  | ARC_006 | Volley | Arrow Hail |
+  | ARC_009 | Elven Sharpshooter | Glade Sharpshooter |
+  | ARC_010 | Wolf Pack Leader | Alpha of the Wildwood |
+  | ARC_011 | Hunter's Mark | Tracker's Brand |
+  | ARC_013 | Rain of Arrows | Arrowfall |
+  | ARC_014 | Windrunner | Galeborn Ranger |
+  | ARC_015 | Call the Pack | Whistle the Wolves |
+  | CLR_001 | Acolyte of Light | Novice of the Dawn |
+  | CLR_002 | Holy Ward | Halo Ward |
+  | CLR_004 | Prayer of Mending | Hymn of Mending |
+  | CLR_006 | Lightwell | Font of Dawn |
+  | CLR_007 | Smite | Rebuke |
+  | CLR_009 | Divine Aegis | Circle of Grace |
+  | CLR_013 | Holy Nova | Radiant Pulse |
+  | CLR_014 | Beacon of Hope | Lantern of Hope |
+  | CLR_017 | Judgment | Final Verdict |
+  | GEN_001 | Tavern Brawler | Alehouse Scrapper |
+  | GEN_007 | Silencing Dart | Nullifying Dart |
+  | GEN_009 | Dragon Egg | Ember Egg |
+  | GEN_010 | Gust Imp | Gust Pixie |
+  | GEN_020 | Grave Robber | Tomb Looter |
+  | GEN_021 | Shieldmaiden | Buckler Maid |
+  | GEN_022 | Pack Mule | Laden Donkey |
+  | GEN_023 | Firecracker | Spark Shower |
+  | GEN_029 | Bubble Mage | Bubble Conjurer |
+  | GEN_031 | Silencer | Null Warden |
+  | GEN_037 | Healing Rain | Mending Mist |
+  | GEN_038 | Bounty Hunter | Writ Hunter |
+  | GEN_041 | Berserk Troll | Berserk Hillman |
+  | GEN_043 | Spellbreaker | Runebreaker |
+  | GEN_045 | Wyvern Rider | Drake Lancer |
+  | GEN_046 | Rat King | Sewer Sovereign |
+  | GEN_048 | Chain Lightning | Arcing Bolts |
+  | GEN_055 | Thunder Lizard | Stormback Lizard |
+  | GEN_056 | Sky Pirate | Cloud Corsair |
+  | GEN_058 | Frost Giant | Glacial Hulk |
+  | GEN_059 | Purge | Great Unmaking |
+  | GEN_065 | Ancient Guardian | Elder Bulwark |
+  | GEN_067 | Corrupted Ent | Blighted Oakheart |
+  | GEN_078 | Earthquake | Rending Tremor |
+  | GEN_082 | Sunlance Paladin | Sunlance Crusader |
+  | GEN_088 | Cataclysm | World Sundering |
+  | GEN_092 | Mountain King | Peak Thane |
+  | GEN_094 | Doom Bringer | Dread Harbinger |
+  | MAG_002 | Magic Missiles | Seeker Sparks |
+  | MAG_003 | Frost Bolt | Rime Lance |
+  | MAG_004 | Mana Wyrm | Spellfed Wyrmling |
+  | MAG_006 | Arcane Intellect | Sudden Clarity |
+  | MAG_007 | Fireball | Blazing Orb |
+  | MAG_009 | Mirror Images | Phantom Doubles |
+  | MAG_011 | Frost Nova | Winter's Grip |
+  | MAG_012 | Flamestrike | Inferno Wave |
+  | MAG_013 | Archmage Tutor | Tower Tutor |
+  | MAG_014 | Combustion | Kindle |
+  | MAG_017 | Ice Barrier | Frost Mantle |
+  | MAG_019 | Phoenix | Cinderwing |
+  | STD_017 | Ogre Brute | Stonefist Brute |
+  | STD_019 | Bloodfang Bat | Duskwing Bat |
+  | STD_021 | Thunderclap | Thunder Roll |
+  | STD_022 | Gryphon Rider | Griffin Lancer |
+  | STD_025 | Troll Warden | Bridge Warden |
+  | STD_026 | Frost Wyvern | Sleet Wyvern |
+  | STD_028 | Ancient Treant | Elder Oakwalker |
+  | TKN_DRAGONLING | Dragonling | Drakeling |
+  | TKN_IMAGE | Mirror Image | Phantom Double |
+  | TKN_IMP | Lesser Imp | Ash Imp |
+  | TKN_TREANT | Treant Sapling | Oakling |
+  | WAR_002 | Shield Bash | Buckler Strike |
+  | WAR_004 | Armorsmith | Plate Forger |
+  | WAR_007 | Veteran Footman | Veteran Pikeman |
+  | WAR_009 | Heroic Strike | Valiant Blow |
+  | WAR_013 | Charge Order | Order to Advance |
+  | WAR_014 | Berserker | Raging Axeman |
+  | WAR_017 | Last Stand | Final Rampart |
+  | WLK_001 | Flame Imp | Brimstone Imp |
+  | WLK_002 | Soul Siphon | Vital Tithe |
+  | WLK_003 | Voidcaller | Rift Summoner |
+  | WLK_004 | Dark Pact | Blood Covenant |
+  | WLK_005 | Shadow Bolt | Umbral Dart |
+  | WLK_006 | Felhound | Gloom Hound |
+  | WLK_007 | Hellfire | Brimstone Storm |
+  | WLK_008 | Doomguard | Abyssal Herald |
+  | WLK_011 | Drain Life | Essence Theft |
+  | WLK_013 | Siphon Soul | Devour Spirit |
+  | WLK_014 | Void Terror | Rift Horror |
+  | WLK_015 | Soulfire | Searing Hex |
+  | WLK_016 | Pit Lord | Abyss Tyrant |
+  | WLK_019 | Mortal Coil | Grave Whisper |
 
 * **v2.7.4 — Unique nicknames.** Before entering the online lobby the server checks that nobody online uses
   the same nickname, ignoring upper/lower case and extra spaces ("Ann", "ann", " ANN " are the same name;

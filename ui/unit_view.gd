@@ -146,7 +146,7 @@ func _draw() -> void:
 		draw_arc(Vector2(SIZE.x - 18, SIZE.y - 22), 19, 0, TAU, 24, Color("#ff9a9a"), 2.0, true)
 	elif hp > printed_hp or attack > printed_attack:
 		draw_arc(Vector2(SIZE.x - 18, SIZE.y - 22), 19, 0, TAU, 24, Color("#8dff9a"), 2.0, true)
-	# Shield (e.g. from the Mage's Arcane Spark): blue badge on the picture's bottom-right corner.
+	# Shield (e.g. from the Arcanist's Arcane Spark): blue badge on the picture's bottom-right corner.
 	if shield > 0:
 		var sc := Vector2(SIZE.x - 24, 68)
 		var st := Art.glyph("shield")
@@ -165,7 +165,7 @@ func _draw() -> void:
 		draw_texture_rect(Art.glyph("frost"), Rect2(Vector2(10, 14), Vector2(26, 26)), false, Color("#bfe8ff"))
 	if silenced:
 		draw_line(Vector2(22, 30), Vector2(SIZE.x - 22, 84), Color(0.85, 0.85, 0.9, 0.8), 4, true)
-		Art.draw_text_centered(self, tf, "SILENCED", Vector2(SIZE.x / 2, 70), 11, Color("#e8e8f0"), 4)
+		Art.draw_text_centered(self, tf, "NULLIFIED", Vector2(SIZE.x / 2, 70), 11, Color("#e8e8f0"), 4)
 	if keywords.has("elusive"):
 		draw_style_box(Art.box(Color(0.6, 0.4, 1.0, 0.10), Color.TRANSPARENT, 0, 22), r)
 	if flash_color.a > 0:

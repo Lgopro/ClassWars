@@ -245,7 +245,7 @@ func test_deathrattle_and_aoe_chain_terminates() -> void:
 		put(m, 1, "STD_029")  # Bone Colossus x5
 	for c in m.state.players[1].creatures():
 		c.hp = 1
-	ok(m.play_card(give(m, 0, "MAG_012")))  # Flamestrike: all die, summon skeletons into free slots
+	ok(m.play_card(give(m, 0, "MAG_012")))  # Inferno Wave: all die, summon skeletons into free slots
 	eq(m.state.players[1].creature_count(), 5, "board stays capped at 5")
 
 

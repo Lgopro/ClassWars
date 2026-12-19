@@ -3,8 +3,8 @@
 import json, os
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 classes = json.load(open(os.path.join(ROOT, "data/classes.json")))
-order = [("standard", "Core general cards (in every normal deck)"), ("general", "Expansion general cards (custom decks only)"), ("archer", "Archer"), ("mage", "Mage"), ("warrior", "Warrior"),
-         ("cleric", "Cleric"), ("warlock", "Warlock"), ("alchemist", "Alchemist"), ("tokens", "Tokens (created by effects, not in decks)")]
+order = [("standard", "Core general cards (in every normal deck)"), ("general", "Expansion general cards (custom decks only)"), ("archer", "Archer"), ("mage", "Arcanist"), ("warrior", "Vanguard"),
+         ("cleric", "Cleric"), ("warlock", "Occultist"), ("alchemist", "Alchemist"), ("tokens", "Tokens (created by effects, not in decks)")]
 out = ["# CLASS WARS — Card List", "", "Generated from `data/cards/*.json` by `tools/gen_card_list.py`. 130 general cards (30 core + 100 expansion), 120 class cards, plus tokens.", ""]
 for fname, title in order:
     cards = json.load(open(os.path.join(ROOT, f"data/cards/{fname}.json")))

@@ -36,15 +36,25 @@ const CONDITIONS := ["spell_cast_this_turn", "bearer_damaged", "has_shield",
 const AMOUNT_SOURCES := ["own_shield", "friendly_creature_count", "enemy_creature_count",
 	"cards_in_hand", "missing_hp"]
 
+## Player-facing keyword names (the internal ids stay the same so saves and the network protocol do not change).
+const KEYWORD_NAME := {
+	"charge": "Swift", "guard": "Guard", "barrier": "Barrier", "lifesteal": "Drain",
+	"marksman": "Marksman", "venom": "Venom", "windfury": "Flurry", "elusive": "Veiled",
+}
+
 const KEYWORD_TEXT := {
-	"charge": "Charge: can attack the turn it is summoned.",
+	"charge": "Swift: can attack the turn it is summoned.",
 	"guard": "Guard: protects its bearer — enemies must attack Guard creatures before other creatures or the bearer.",
 	"barrier": "Barrier: prevents the next damage this creature would take.",
-	"lifesteal": "Lifesteal: damage this creature deals heals your bearer.",
+	"lifesteal": "Drain: damage this creature deals heals your bearer.",
 	"marksman": "Marksman: deals +1 damage when it attacks the enemy bearer. Must still attack Guard creatures first.",
 	"venom": "Venom: destroys any creature it damages.",
-	"windfury": "Windfury: can attack twice each turn.",
-	"elusive": "Elusive: can't be chosen as the target of enemy cards or abilities.",
+	"windfury": "Flurry: can attack twice each turn.",
+	"elusive": "Veiled: can't be chosen as the target of enemy cards or abilities.",
 }
+
+
+static func keyword_name(k: String) -> String:
+	return KEYWORD_NAME.get(k, k.capitalize())
 
 enum Winner { NONE = -1, PLAYER0 = 0, PLAYER1 = 1, DRAW = 2 }
